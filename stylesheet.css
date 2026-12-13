@@ -1,3 +1,5 @@
+/* Made with help from https://www.w3schools.com/ */
+
 /* latin-ext */
 @font-face {
   font-family: 'Lato';
@@ -136,18 +138,35 @@ customu {
 }
 
 .one {
-  width: 160px;
-  height: 160px;
-  position: relative;
+    width: 160px;
+    height: 160px;
+    position: relative;
 }
 
 .two {
-  width: 160px;
-  height: 160px;
-  position: absolute;
-  transition: opacity .2s ease-in-out;
-  -moz-transition: opacity .2s ease-in-out;
-  -webkit-transition: opacity .2s ease-in-out;
+    width: 160px;
+    height: 160px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: opacity .2s ease-in-out;
+    -moz-transition: opacity .2s ease-in-out;
+    -webkit-transition: opacity .2s ease-in-out;
+}
+
+/* Center thumbnails horizontally and vertically */
+.one, .two {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Automatically resize images */
+.one img {
+    max-width: 160px;
+    max-height: 120px;
+    width: auto !important;
+    height: auto !important;
 }
 
 .fade {
@@ -166,4 +185,120 @@ H1 {
 
 hr { 
   background-color: red; height: 1px; border: 0; 
+}
+
+/* Sticky section navigation */
+.section-nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 12px 10px;
+    box-sizing: border-box;
+
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 0.1px solid #e5e5e5;
+    /*border-bottom: 0.1px solid red;*/
+}
+
+/* Navigation links */
+.section-nav a {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #888;
+    white-space: nowrap;
+    padding: 5px 0;
+    border-bottom: 2px solid transparent;
+    transition: color .2s ease, border-color .2s ease;
+}
+
+/* Currently active section */
+.section-nav a.active {
+    color: #222;
+    /*border-bottom-color: #b22222;*/
+    border-bottom-color: #ffc1c1;
+}
+
+/* Mouse hover */
+.section-nav a:hover {
+    color: #b22222;
+}
+
+/* Smooth navigation */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 65px;
+}
+
+/* Mobile screens */
+@media (max-width: 700px) {
+    .section-nav {
+        justify-content: flex-start;
+        gap: 15px;
+        overflow-x: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* Open-source dataset cards */
+.dataset-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 16px;
+    padding: 0 20px 36px;
+}
+.dataset-card {
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    min-width: 0;
+    transition: box-shadow .2s ease, transform .2s ease;
+}
+.dataset-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+}
+.dataset-card img {
+    display: block;
+    width: 100%;
+    height: 110px;
+    object-fit: contain;
+}
+.dataset-card h3 {
+    font-size: 14px;
+    margin: 10px 0 4px;
+}
+.dataset-meta {
+    color: #666;
+    font-size: 12px;
+}
+.dataset-card p {
+    font-family: 'Bellefair', serif;
+    font-size: 16px;
+    margin: 8px 0 12px;
+}
+.dataset-links {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.dataset-links a {
+    font-size: 12px;
 }
